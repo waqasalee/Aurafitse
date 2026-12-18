@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#0b1428" name="theme-color"/>
+<meta content="Shoes — From first step to last light | AuraFit" name="description"/>
+<title>Shoes | AuraFit</title>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="css/style.css" rel="stylesheet"/>
+</head>
+<body data-category="Shoes">
+<header id="site-header"></header>
+<main class="wrap page">
+<div class="pagehead"><span class="eyebrow">AuraFit collection</span>
+<h1>Shoes.</h1>
+<p class="lead">From first step to last light.</p>
+</div>
+<div id="catnav"></div>
+<!--
+  ====================================================================
+   YAHAN SE EDIT KAREIN  -  har product ek <article> block hai
+  ====================================================================
+   Ek product aisa dikhta hai:
+
+     <article class="product" id="p1" data-price="15000" data-old-price="0"
+              data-featured="true" data-in-stock="true">
+         <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=800&amp;q=85">
+         <h3>Product ka naam</h3>
+         <p>Chhoti si description</p>
+     </article>
+
+   img src          : image ka link (https://...) YA project folder ka path,
+                      jaise  assets/products/my-photo.jpg
+   <h3>             : product ka naam
+   <p>              : description
+   data-price       : price PKR mein - sirf number (Rs ya comma nahi)
+   data-old-price   : purani price (discount badge ke liye). 0 = koi discount nahi
+   data-featured    : "true" = home page ke "Picked for you" mein aayega
+   data-in-stock    : "false" = Out of stock, buttons band
+   id               : har product ka UNIQUE id (p1, p2 ... p71) - dobara use na karein
+
+   Naya product: kisi block ko copy karein, naya id den, details badlein.
+   Product hatana: poora <article> ... </article> block delete kar den.
+   Name mein & likhna ho to &amp; likhein.
+
+   Save karke is page ko refresh karein - changes foran nazar aayengi.
+   Shop / home / cart bhi update karne ke liye update-products.html chalayein
+   (ya: node build-products.js). Detail README.md mein hai.
+  ====================================================================
+-->
+<section class="grid" id="products">
+<article class="product" data-featured="true" data-in-stock="true" data-old-price="0" data-price="4500" id="p21">
+<img alt="Casual Sneakers" decoding="async" loading="lazy" src="shoes/pics%201.webp"/>
+<h3>Casual Sneakers</h3>
+<p>Grey and white lace-up casual sneakers, comfortable for daily and outdoor wear.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="6500" id="p22">
+<img alt="Modern Running Shoes" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/>
+<h3>Modern Running Shoes</h3>
+<p>Lightweight running shoes with a springy sole and a breathable upper.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="4200" id="p23">
+<img alt="Chunky Sneakers" decoding="async" loading="lazy" src="https://rukminim3.flixcart.com/image/480/640/xif0q/shoe/g/a/k/7-lx-2062-7-0-zixer-grey-original-imahmus4guzhthkg.jpeg?q=90"/>
+<h3>Chunky Sneakers</h3>
+<p>Trendy lightweight chunky sneakers in grey, great with baggy pants.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="5500" id="p25">
+<img alt="Sport Training Shoes" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/>
+<h3>Sport Training Shoes</h3>
+<p>Supportive training shoes with a grippy sole for the gym and workouts.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="1800" id="p26">
+<img alt="Minimal Sandals" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/>
+<h3>Minimal Sandals</h3>
+<p>Minimal sandals with soft straps and a flat sole for warm days.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="7500" id="p27">
+<img alt="Ankle Boots" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/>
+<h3>Ankle Boots</h3>
+<p>Sturdy ankle boots with a comfortable heel that dress up any outfit.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="5500" id="p28">
+<img alt="Classic Running Trainers" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/>
+<h3>Classic Running Trainers</h3>
+<p>Retro-inspired trainers with a cushioned sole for daily walks and light runs.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="3200" id="p29">
+<img alt="Slip-On Sneakers" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1520256862855-398228c41684?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/>
+<h3>Slip-On Sneakers</h3>
+<p>Easy slip-on sneakers, no laces needed, for quick and comfortable days.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="6800" id="p30">
+<img alt="Trail Walking Shoes" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/>
+<h3>Trail Walking Shoes</h3>
+<p>Durable walking shoes with strong grip for trails, hikes and uneven paths.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="4200" id="p83">
+<img alt="Classic Black Loafers" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1531310197839-ccf54634509e?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/>
+<h3>Classic Black Loafers</h3>
+<p>Smart casual loafers with a clean and timeless look.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="2500" id="p84">
+<img alt="Canvas Shoes" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/>
+<h3>Canvas Shoes</h3>
+<p>Lightweight canvas shoes for daily comfort.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="3900" id="p85">
+<img alt="Everyday Sports Shoes" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/>
+<h3>Everyday Sports Shoes</h3>
+<p>Comfortable sports shoes for walking and light exercise.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="7500" id="p24">
+<img alt="High-Top Basketball Sneakers" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=88"/>
+<h3>High-Top Basketball Sneakers</h3>
+<p>High-Top Basketball Sneakers - good quality, everyday use.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="3800" id="p81">
+<img alt="White Casual Sneakers" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=88"/>
+<h3>White Casual Sneakers</h3>
+<p>Clean white sneakers for everyday casual outfits.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="1400" id="p82">
+<img alt="Comfort Slides" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=88"/>
+<h3>Comfort Slides</h3>
+<p>Easy slip-on slides for home and casual outings.</p>
+</article>
+<article class="product" data-featured="false" data-in-stock="true" data-old-price="0" data-price="3200" id="p108">
+<img alt="Classic Canvas Slip-Ons" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=88"/>
+<h3>Classic Canvas Slip-Ons</h3>
+<p>Easy-to-wear canvas slip-on shoes for everyday comfort.</p>
+</article>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/products.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/search.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/category.js"></script>
+</body>
+</html>

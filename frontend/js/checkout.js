@@ -1,0 +1,126 @@
+(function () {
+  const form = document.getElementById("checkoutForm"), box = document.getElementById("summary");
+  const s = Auth.current();
+  const token = Auth.token();
+  const isLoggedIn = !!(s && token);
+
+  const authNotice = document.createElement("div");
+  if (!isLoggedIn) {
+    authNotice.style.cssText = "background:rgba(232,194,122,.15);border:1px solid rgba(232,194,122,.4);padding:16px;border-radius:12px;margin-bottom:20px";
+    authNotice.innerHTML = `
+      <div style="font-weight:700;color:var(--gold);font-size:15px;margin-bottom:6px">🔒 Login / Registration Required</div>
+      <p style="font-size:13.5px;margin:0 0 12px;color:#e2deec">Order place karne ke liye pehle apna account login ya register karein. Aapki cart safe rahegi!</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn small" href="login.html?redirect=checkout.html">Log In</a>
+        <a class="btn small secondary" href="register.html?redirect=checkout.html">Create New Account</a>
+      </div>`;
+    form.insertBefore(authNotice, form.firstChild.nextSibling);
+  }
+
+  if (s) {
+    const nEl = document.getElementById("name"), eEl = document.getElementById("email");
+    if (nEl && s.name) nEl.value = s.name;
+    if (eEl && s.email) eEl.value = s.email;
+  }
+
+  function draw() {
+    const lines = Cart.lines(), t = Cart.totals();
+    if (!lines.length) {
+      box.innerHTML = `<p class="muted">Your cart is empty.</p><a class="btn small" style="margin-top:14px" href="shop.html">Browse products</a>`;
+      return;
+    }
+    box.innerHTML = lines.map(l => `<div class="line"><span>${UI.esc(l.product.name)} × ${l.qty}</span><span>${money(l.product.price * l.qty)}</span></div>`).join("") +
+      `<div class="line"><span>Shipping</span><span>${t.shipping ? money(t.shipping) : "Free"}</span></div>
+       <div class="line total"><span>Total</span><b>${money(t.total)}</b></div>`;
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+
+    if (!Auth.current() || !Auth.token()) {
+      UI.toast("Order place karne ke liye pehle login ya register karein 🔒");
+      setTimeout(() => location.href = "login.html?redirect=checkout.html", 1000);
+      return;
+    }
+
+    const lines = Cart.lines();
+    if (!lines.length) { UI.toast("Your cart is empty"); return; }
+    const v = id => {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    };
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Placing order...";
+    }
+
+    const payload = {
+      fullName: v("name"),
+      email: v("email").toLowerCase(),
+      phone: v("phone"),
+      address: v("address") + (v("postal") ? ", " + v("postal") : ""),
+      city: v("city"),
+      paymentMethod: document.getElementById("payment") ? document.getElementById("payment").value : "cod",
+      items: lines.map(l => ({
+        id: l.id,
+        name: l.product.name,
+        price: l.product.price,
+        qty: l.qty,
+        cat: l.product.cat
+      }))
+    };
+
+    const resetBtn = () => {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Place order ↗"; }
+    };
+
+    let serverOrder = null;
+    const apiBase = typeof API_BASE !== 'undefined' ? API_BASE : '/api';
+    try {
+      const res = await fetch(apiBase + '/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.token() },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        Auth.logout();
+        UI.toast(data.error || "Session khatam ho gaya, dobara login karein 🔒");
+        setTimeout(() => location.href = "login.html?redirect=checkout.html", 1000);
+        return;
+      }
+      if (!res.ok) {
+        // Order save nahi hua: cart na khali karo, user ko batao
+        UI.toast(data.error || "Order place nahi ho saka, dobara try karein");
+        resetBtn();
+        return;
+      }
+      serverOrder = data;
+    } catch (err) {
+      console.warn("Backend order error:", err);
+      UI.toast("Server se rabta nahi ho saka. Check karein ke backend chal raha hai.");
+      resetBtn();
+      return;
+    }
+
+    // Local copy (offline fallback) - server ke asli total ke saath
+    const localOrder = {
+      id: "AF" + String(serverOrder.id).padStart(5, '0'),
+      date: new Date().toISOString(),
+      account: s ? s.email : payload.email,
+      customer: { name: payload.fullName, email: payload.email, phone: payload.phone, address: payload.address, city: payload.city, postal: "" },
+      items: payload.items,
+      payment: payload.paymentMethod,
+      totals: { subtotal: serverOrder.subtotal, shipping: serverOrder.shipping, total: serverOrder.total },
+      status: serverOrder.status
+    };
+
+    Store.set("af_orders", [localOrder, ...Store.get("af_orders", [])]);
+    Cart.clear();
+    location.href = "orders.html";
+  });
+
+  draw();
+})();
